@@ -1,0 +1,187 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "creation": "2026-12-19 15:09:38.748530",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "employee",
+  "effective_date",
+  "previous_company",
+  "new_company",
+  "previous_branch",
+  "new_branch",
+  "previous_department",
+  "new_department",
+  "previous_holiday_list",
+  "new_holiday_list",
+  "reason",
+  "amended_from",
+  "holiday_list_assignment",
+  "processing_status",
+  "processing_error",
+  "processed_on"
+ ],
+ "fields": [
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Holiday Calendar Change Request",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Employee",
+   "options": "Employee",
+   "reqd": 1
+  },
+  {
+   "fieldname": "effective_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Effective Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "previous_company",
+   "fieldtype": "Link",
+   "label": "Previous Company",
+   "options": "Company"
+  },
+  {
+   "fieldname": "new_company",
+   "fieldtype": "Link",
+   "label": "New Company",
+   "options": "Company"
+  },
+  {
+   "fieldname": "previous_branch",
+   "fieldtype": "Link",
+   "label": "Previous Branch",
+   "options": "Branch"
+  },
+  {
+   "fieldname": "new_branch",
+   "fieldtype": "Link",
+   "label": "New Branch",
+   "options": "Branch"
+  },
+  {
+ "fieldname": "clear_branch",
+ "fieldtype": "Check",
+ "label": "Clear Branch",
+ "default": "0"
+},
+  {
+   "fieldname": "previous_department",
+   "fieldtype": "Link",
+   "label": "Previous Department",
+   "options": "Department"
+  },
+  {
+   "fieldname": "new_department",
+   "fieldtype": "Link",
+   "label": "New Department",
+   "options": "Department"
+  },
+  {
+ "fieldname": "clear_department",
+ "fieldtype": "Check",
+ "label": "Clear Department",
+ "default": "0"
+},
+  {
+   "fieldname": "previous_holiday_list",
+   "fieldtype": "Link",
+   "label": "Previous Holiday List",
+   "options": "Holiday List"
+  },
+  {
+   "fieldname": "new_holiday_list",
+   "fieldtype": "Link",
+   "label": "New Holiday List",
+   "options": "Holiday List"
+  },
+  {
+   "fieldname": "reason",
+   "fieldtype": "Small Text",
+   "label": "Reason"
+  },
+  {
+   "fieldname": "holiday_list_assignment",
+   "fieldtype": "Link",
+   "label": "Holiday List Assignment",
+   "options": "Holiday List Assignment",
+   "read_only": 1
+  },
+  {
+   "default": "Pending",
+   "fieldname": "processing_status",
+   "fieldtype": "Select",
+   "label": "Processing Status",
+   "options": "Pending\nProcessed\nFailed",
+   "read_only": 1
+  },
+  {
+   "fieldname": "processing_error",
+   "fieldtype": "Small Text",
+   "label": "Processing Error",
+   "read_only": 1
+  },
+  {
+   "fieldname": "processed_on",
+   "fieldtype": "Datetime",
+   "label": "Processed On",
+   "read_only": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2026-12-21 11:20:10.726829",
+ "modified_by": "Administrator",
+ "module": "Anusharan Holiday Customer App",
+ "name": "Holiday Calendar Change Request",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "cancel": 1,
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HR Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

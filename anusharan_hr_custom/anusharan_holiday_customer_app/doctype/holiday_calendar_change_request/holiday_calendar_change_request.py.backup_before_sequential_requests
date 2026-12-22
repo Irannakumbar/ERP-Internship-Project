@@ -1,0 +1,139 @@
+
+# Copyright (c) 2026, Anusharan Group and contributors
+# For license information, please see license.txt
+
+import frappe
+from frappe.model.document import Document
+from frappe.utils import getdate
+
+from hrms.utils.holiday_list import get_holiday_list_for_employee
+
+
+class HolidayCalendarChangeRequest(Document):
+
+    def validate(self):
+
+        if not self.employee:
+            frappe.throw("Employee is mandatory.")
+
+        if not self.effective_date:
+            frappe.throw("Effective Date is mandatory.")
+
+        # Option B: Holiday List is selected automatically by rules.
+        if self.new_holiday_list:
+            frappe.throw(
+    "Do not select a Holiday List manually. "
+    "The system will assign it automatically "
+    "using the matching Holiday Calendar Rule."
+)
+        employee = frappe.get_doc("Employee", self.employee)
+
+        # Validate employee status
+        if employee.status != "Active":
+            frappe.throw("Only active employees are allowed.")
+
+        # Validate effective date
+        effective_date = getdate(self.effective_date)
+
+        if employee.date_of_joining:
+            if effective_date < getdate(employee.date_of_joining):
+                frappe.throw(
+                    "Effective Date cannot be before joining date."
+                )
+
+        if employee.relieving_date:
+            if effective_date > getdate(employee.relieving_date):
+                frappe.throw(
+                    "Effective Date cannot be after relieving date."
+                )
+
+        # Capture previous values only for a new request
+        if self.is_new():
+
+            self.previous_company = employee.company
+            self.previous_branch = employee.branch
+            self.previous_department = employee.department
+
+            self.previous_holiday_list = (
+                get_holiday_list_for_employee(
+                    employee=self.employee,
+                    raise_exception=False,
+                    as_on=effective_date,
+                ) or ""
+            )
+
+        # Determine proposed company
+        target_company = self.new_company or employee.company
+
+        if not target_company:
+            frappe.throw("Company is mandatory.")
+
+        # Validate company
+        company = frappe.db.get_value(
+            "Company",
+            target_company,
+            ["name", "is_group"],
+            as_dict=True,
+        )
+
+        if not company:
+            frappe.throw("Selected Company does not exist.")
+
+        if company.is_group:
+            frappe.throw(
+                "A group Company cannot be assigned to an employee."
+            )
+
+        # Validate optional branch
+        if self.new_branch:
+            if not frappe.db.exists("Branch", self.new_branch):
+                frappe.throw("Selected Branch does not exist.")
+
+        # Validate optional department
+        if self.new_department:
+
+            department = frappe.db.get_value(
+                "Department",
+                self.new_department,
+                ["company", "disabled", "is_group"],
+                as_dict=True,
+            )
+
+            if not department:
+                frappe.throw("Selected Department does not exist.")
+
+            if department.company != target_company:
+                frappe.throw(
+                    "Selected Department does not belong to "
+                    "the proposed Company."
+                )
+
+            if department.disabled:
+                frappe.throw(
+                    "A disabled Department cannot be assigned."
+                )
+
+            if department.is_group:
+                frappe.throw(
+                    "A group Department cannot be assigned "
+                    "to an employee."
+                )
+
+        # Determine whether an organisational value is changing
+        changes = {
+            "Company": (self.new_company, employee.company),
+            "Branch": (self.new_branch, employee.branch),
+            "Department": (self.new_department, employee.department),
+        }
+
+        actual_changes = [
+            field
+            for field, (new_value, old_value) in changes.items()
+            if new_value and new_value != old_value
+        ]
+
+        if not actual_changes:
+            frappe.throw(
+                "Provide at least one new Company, Branch, "
+                "or Department different from the current value."
+            )
