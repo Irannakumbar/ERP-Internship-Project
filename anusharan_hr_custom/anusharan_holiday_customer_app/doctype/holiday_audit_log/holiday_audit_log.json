@@ -1,0 +1,251 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "HAL-.YYYY.-.#####",
+ "creation": "2026-12-22 13:30:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "timestamp",
+  "user",
+  "action",
+  "result",
+  "column_break_ref",
+  "holiday_list",
+  "employee",
+  "reference_doctype",
+  "reference_name",
+  "holiday_change_section",
+  "previous_date",
+  "new_date",
+  "previous_description",
+  "new_description",
+  "column_break_impact",
+  "company_impact",
+  "branch_impact",
+  "affected_employees_count",
+  "notification_status",
+  "details_section",
+  "reason",
+  "previous_properties",
+  "new_properties",
+  "affected_employees",
+  "notification_details",
+  "error_reason"
+ ],
+ "fields": [
+  {
+   "fieldname": "timestamp",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "label": "Changed On",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "user",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Changed By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "action",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Action",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "default": "Info",
+   "fieldname": "result",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Result",
+   "options": "Success\nSkipped\nFailed\nInfo",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_ref",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "holiday_list",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Holiday List",
+   "options": "Holiday List",
+   "read_only": 1
+  },
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Employee",
+   "options": "Employee",
+   "read_only": 1
+  },
+  {
+   "fieldname": "reference_doctype",
+   "fieldtype": "Link",
+   "label": "Reference DocType",
+   "options": "DocType",
+   "read_only": 1
+  },
+  {
+   "fieldname": "reference_name",
+   "fieldtype": "Dynamic Link",
+   "label": "Reference Document",
+   "options": "reference_doctype",
+   "read_only": 1
+  },
+  {
+   "fieldname": "holiday_change_section",
+   "fieldtype": "Section Break",
+   "label": "Holiday Change & Impact"
+  },
+  {
+   "fieldname": "previous_date",
+   "fieldtype": "Date",
+   "label": "Previous Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "new_date",
+   "fieldtype": "Date",
+   "label": "New Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "previous_description",
+   "fieldtype": "Small Text",
+   "label": "Previous Description",
+   "read_only": 1
+  },
+  {
+   "fieldname": "new_description",
+   "fieldtype": "Small Text",
+   "label": "New Description",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_impact",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "company_impact",
+   "fieldtype": "Data",
+   "label": "Company Impact",
+   "read_only": 1
+  },
+  {
+   "fieldname": "branch_impact",
+   "fieldtype": "Data",
+   "label": "Branch Impact",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "affected_employees_count",
+   "fieldtype": "Int",
+   "label": "Affected Employees Count",
+   "read_only": 1
+  },
+  {
+   "default": "Not Required",
+   "fieldname": "notification_status",
+   "fieldtype": "Select",
+   "in_standard_filter": 1,
+   "label": "Notification Delivery Status",
+   "options": "Not Required\nPending\nSent\nQueued\nPartial\nNo Linked Users\nFailed",
+   "read_only": 1
+  },
+  {
+   "fieldname": "details_section",
+   "fieldtype": "Section Break",
+   "label": "Snapshots & Notification Details"
+  },
+  {
+   "fieldname": "reason",
+   "fieldtype": "Small Text",
+   "label": "Reason",
+   "read_only": 1
+  },
+  {
+   "fieldname": "previous_properties",
+   "fieldtype": "Code",
+   "label": "Previous Properties (JSON)",
+   "options": "JSON",
+   "read_only": 1
+  },
+  {
+   "fieldname": "new_properties",
+   "fieldtype": "Code",
+   "label": "Updated Properties (JSON)",
+   "options": "JSON",
+   "read_only": 1
+  },
+  {
+   "fieldname": "affected_employees",
+   "fieldtype": "Code",
+   "label": "Affected Employees (JSON)",
+   "options": "JSON",
+   "read_only": 1
+  },
+  {
+   "fieldname": "notification_details",
+   "fieldtype": "Code",
+   "label": "Notification Delivery Log (JSON)",
+   "options": "JSON",
+   "read_only": 1
+  },
+  {
+   "fieldname": "error_reason",
+   "fieldtype": "Small Text",
+   "label": "Error Reason",
+   "read_only": 1
+  }
+ ],
+ "in_create": 1,
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-23 14:45:00.000000",
+ "modified_by": "Administrator",
+ "module": "Anusharan Holiday Customer App",
+ "name": "Holiday Audit Log",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager"
+  },
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HR Manager"
+  },
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HR User"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

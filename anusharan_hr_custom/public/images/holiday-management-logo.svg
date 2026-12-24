@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Holiday Management">
+  <defs>
+    <linearGradient id="plumBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5A2042"/>
+      <stop offset="100%" stop-color="#351026"/>
+    </linearGradient>
+    <linearGradient id="goldBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#D4B26A"/>
+      <stop offset="100%" stop-color="#B99249"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded-square deep plum app tile -->
+  <rect x="0" y="0" width="128" height="128" rx="28" fill="url(#plumBg)"/>
+  <rect x="1.5" y="1.5" width="125" height="125" rx="26.5" fill="none" stroke="#1E181C" stroke-opacity="0.45" stroke-width="3"/>
+
+  <!-- Binding pins -->
+  <rect x="40" y="21" width="8" height="15" rx="4" fill="#1E181C"/>
+  <rect x="41.5" y="22.5" width="5" height="12" rx="2.5" fill="#D4B26A"/>
+  <rect x="80" y="21" width="8" height="15" rx="4" fill="#1E181C"/>
+  <rect x="81.5" y="22.5" width="5" height="12" rx="2.5" fill="#D4B26A"/>
+
+  <!-- Calendar body -->
+  <rect x="24" y="30" width="80" height="72" rx="14" fill="#FBF8F3"/>
+
+  <!-- Muted gold header band -->
+  <path d="M24 44C24 36.268 30.268 30 38 30H90C97.732 30 104 36.268 104 44V50H24V44Z" fill="url(#goldBar)"/>
+  <line x1="24" y1="50" x2="104" y2="50" stroke="#4A1936" stroke-opacity="0.16" stroke-width="1.5"/>
+
+  <!-- Minimal subtle calendar grid -->
+  <rect x="38" y="61" width="10" height="8" rx="2.5" fill="#4A1936" fill-opacity="0.22"/>
+  <rect x="55" y="61" width="10" height="8" rx="2.5" fill="#4A1936" fill-opacity="0.22"/>
+  <rect x="72" y="61" width="10" height="8" rx="2.5" fill="#4A1936" fill-opacity="0.22"/>
+  <rect x="38" y="76" width="10" height="8" rx="2.5" fill="#4A1936" fill-opacity="0.22"/>
+  <rect x="55" y="76" width="10" height="8" rx="2.5" fill="#C8A45D"/>
+
+  <!-- Checkmark badge (charcoal + muted gold) -->
+  <circle cx="94" cy="92" r="20" fill="#1E1B1E"/>
+  <circle cx="94" cy="92" r="18.25" fill="none" stroke="#C8A45D" stroke-width="2.5"/>
+  <path d="M85.5 92.2L91.2 97.9L103 86.1" fill="none" stroke="#FBF8F3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
