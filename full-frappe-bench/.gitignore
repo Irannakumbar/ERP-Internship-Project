@@ -1,0 +1,36 @@
+# Environment and private site data
+env/
+sites/
+*.env
+.env
+.env.*
+
+# Logs and runtime files
+logs/
+*.log
+*.pid
+*.lock
+*.rdb
+
+# Python generated files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.coverage
+
+# Node generated files
+node_modules/
+dist/
+.cache/
+
+# Database backups
+*.sql
+*.sql.gz
+*.bak
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

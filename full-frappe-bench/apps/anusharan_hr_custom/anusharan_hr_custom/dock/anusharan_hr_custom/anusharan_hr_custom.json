@@ -1,0 +1,24 @@
+{
+ "app": "anusharan_hr_custom",
+ "creation": "2026-12-23 10:45:00.000000",
+ "docstatus": 0,
+ "doctype": "Dock",
+ "idx": 0,
+ "items": [
+  {
+   "added": 1,
+   "hidden": 0,
+   "icon": "calendar-check",
+   "link_to": "Holiday Management",
+   "link_type": "Sidebar",
+   "title": "Holiday Management"
+  }
+ ],
+ "modified": "2026-12-23 17:41:00.000000",
+ "modified_by": "Administrator",
+ "mount_on": "",
+ "name": "anusharan_hr_custom",
+ "owner": "Administrator",
+ "standard": 1,
+ "user": ""
+}
